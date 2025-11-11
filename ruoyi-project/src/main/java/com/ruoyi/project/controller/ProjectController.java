@@ -20,7 +20,7 @@ import com.ruoyi.project.domain.Project;
 import com.ruoyi.project.service.IProjectService;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
-
+import com.ruoyi.common.utils.SecurityUtils;
 /**
  * 项目管理Controller
  * 
@@ -41,6 +41,8 @@ public class ProjectController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(Project project)
     {
+        Long userId = SecurityUtils.getUserId();
+        project.setUserId(userId);
         startPage();
         List<Project> list = projectService.selectProjectList(project);
         return getDataTable(list);
@@ -77,6 +79,7 @@ public class ProjectController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody Project project)
     {
+        project.setUserId(SecurityUtils.getUserId());
         return toAjax(projectService.insertProject(project));
     }
 

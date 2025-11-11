@@ -29,12 +29,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectProjectList" parameterType="Project" resultMap="ProjectResult">
         <include refid="selectProjectVo"/>
-        <where>  
-            <if test="bridgeName != null  and bridgeName != ''"> and bridge_name like concat('%', #{bridgeName}, '%')</if>
-            <if test="softwareVersion != null  and softwareVersion != ''"> and software_version = #{softwareVersion}</if>
-            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
-            <if test="designUnit != null  and designUnit != ''"> and design_unit = #{designUnit}</if>
-            <if test="constructionUnit != null  and constructionUnit != ''"> and construction_unit = #{constructionUnit}</if>
+        <where>
+            <if test="bridgeName != null and bridgeName != ''">
+                and bridge_name like concat('%', #{bridgeName}, '%')
+            </if>
+            <if test="softwareVersion != null and softwareVersion != ''">
+                and software_version = #{softwareVersion}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                and project_name like concat('%', #{projectName}, '%')
+            </if>
+            <if test="designUnit != null and designUnit != ''">
+                and design_unit = #{designUnit}
+            </if>
+            <if test="constructionUnit != null and constructionUnit != ''">
+                and construction_unit = #{constructionUnit}
+            </if>
+            <!--  新增：按当前用户过滤 -->
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
         </where>
     </select>
     
