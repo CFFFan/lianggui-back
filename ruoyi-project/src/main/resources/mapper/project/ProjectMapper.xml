@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.mapper.ProjectMapper">
+    
+    <resultMap type="Project" id="ProjectResult">
+        <result property="id"    column="id"    />
+        <result property="bridgeName"    column="bridge_name"    />
+        <result property="softwareVersion"    column="software_version"    />
+        <result property="startMark"    column="start_mark"    />
+        <result property="endMark"    column="end_mark"    />
+        <result property="bridgeLocation"    column="bridge_location"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="designDate"    column="design_date"    />
+        <result property="designer"    column="designer"    />
+        <result property="reviewer"    column="reviewer"    />
+        <result property="designUnit"    column="design_unit"    />
+        <result property="constructionUnit"    column="construction_unit"    />
+        <result property="remark"    column="remark"    />
+        <result property="userId"    column="user_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectProjectVo">
+        select id, bridge_name, software_version, start_mark, end_mark, bridge_location, project_name, design_date, designer, reviewer, design_unit, construction_unit, remark, user_id, create_time, update_time from tb_project
+    </sql>
+
+    <select id="selectProjectList" parameterType="Project" resultMap="ProjectResult">
+        <include refid="selectProjectVo"/>
+        <where>  
+            <if test="bridgeName != null  and bridgeName != ''"> and bridge_name like concat('%', #{bridgeName}, '%')</if>
+            <if test="softwareVersion != null  and softwareVersion != ''"> and software_version = #{softwareVersion}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="designUnit != null  and designUnit != ''"> and design_unit = #{designUnit}</if>
+            <if test="constructionUnit != null  and constructionUnit != ''"> and construction_unit = #{constructionUnit}</if>
+        </where>
+    </select>
+    
+    <select id="selectProjectById" parameterType="Long" resultMap="ProjectResult">
+        <include refid="selectProjectVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProject" parameterType="Project" useGeneratedKeys="true" keyProperty="id">
+        insert into tb_project
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bridgeName != null and bridgeName != ''">bridge_name,</if>
+            <if test="softwareVersion != null">software_version,</if>
+            <if test="startMark != null">start_mark,</if>
+            <if test="endMark != null">end_mark,</if>
+            <if test="bridgeLocation != null">bridge_location,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="designDate != null">design_date,</if>
+            <if test="designer != null">designer,</if>
+            <if test="reviewer != null">reviewer,</if>
+            <if test="designUnit != null">design_unit,</if>
+            <if test="constructionUnit != null">construction_unit,</if>
+            <if test="remark != null">remark,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bridgeName != null and bridgeName != ''">#{bridgeName},</if>
+            <if test="softwareVersion != null">#{softwareVersion},</if>
+            <if test="startMark != null">#{startMark},</if>
+            <if test="endMark != null">#{endMark},</if>
+            <if test="bridgeLocation != null">#{bridgeLocation},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="designDate != null">#{designDate},</if>
+            <if test="designer != null">#{designer},</if>
+            <if test="reviewer != null">#{reviewer},</if>
+            <if test="designUnit != null">#{designUnit},</if>
+            <if test="constructionUnit != null">#{constructionUnit},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProject" parameterType="Project">
+        update tb_project
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bridgeName != null and bridgeName != ''">bridge_name = #{bridgeName},</if>
+            <if test="softwareVersion != null">software_version = #{softwareVersion},</if>
+            <if test="startMark != null">start_mark = #{startMark},</if>
+            <if test="endMark != null">end_mark = #{endMark},</if>
+            <if test="bridgeLocation != null">bridge_location = #{bridgeLocation},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="designDate != null">design_date = #{designDate},</if>
+            <if test="designer != null">designer = #{designer},</if>
+            <if test="reviewer != null">reviewer = #{reviewer},</if>
+            <if test="designUnit != null">design_unit = #{designUnit},</if>
+            <if test="constructionUnit != null">construction_unit = #{constructionUnit},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProjectById" parameterType="Long">
+        delete from tb_project where id = #{id}
+    </delete>
+
+    <delete id="deleteProjectByIds" parameterType="String">
+        delete from tb_project where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
