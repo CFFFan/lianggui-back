@@ -65,6 +65,11 @@
             <groupId>com.ruoyi</groupId>
             <artifactId>ruoyi-project</artifactId>
         </dependency>
+<!--        材料管理-->
+        <dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-material</artifactId>
+        </dependency>
         <!-- 热加载，不知道有没有用-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

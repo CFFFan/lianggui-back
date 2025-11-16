@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.material.mapper.MaterialMapper">
+    
+    <resultMap type="Material" id="MaterialResult">
+        <result property="id"    column="id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="name"    column="name"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="location"    column="location"    />
+        <result property="materialDb"    column="material_db"    />
+        <result property="elasticModulus"    column="elastic_modulus"    />
+        <result property="poissonRatio"    column="poisson_ratio"    />
+        <result property="density"    column="density"    />
+        <result property="specificHeat"    column="specific_heat"    />
+        <result property="thermalConductivity"    column="thermal_conductivity"    />
+        <result property="dampingRatio"    column="damping_ratio"    />
+        <result property="userId"    column="user_id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectMaterialVo">
+        select id, material_code, name, material_type, location, material_db, elastic_modulus, poisson_ratio, density, specific_heat, thermal_conductivity, damping_ratio, user_id, project_id, create_time, update_time from tb_material
+    </sql>
+
+    <select id="selectMaterialList" parameterType="Material" resultMap="MaterialResult">
+        <include refid="selectMaterialVo"/>
+        <where>  
+            <if test="materialCode != null "> and material_code = #{materialCode}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and material_type = #{materialType}</if>
+            <if test="location != null  and location != ''"> and location = #{location}</if>
+            <if test="materialDb != null  and materialDb != ''"> and material_db = #{materialDb}</if>
+            <if test="projectId != null"> and project_id = #{projectId}</if> <!-- 添加了对 project_id 的条件 -->
+        </where>
+    </select>
+    
+    <select id="selectMaterialById" parameterType="Long" resultMap="MaterialResult">
+        <include refid="selectMaterialVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMaterial" parameterType="Material" useGeneratedKeys="true" keyProperty="id">
+        insert into tb_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="materialCode != null">material_code,</if>
+            <if test="name != null">name,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="location != null">location,</if>
+            <if test="materialDb != null">material_db,</if>
+            <if test="elasticModulus != null">elastic_modulus,</if>
+            <if test="poissonRatio != null">poisson_ratio,</if>
+            <if test="density != null">density,</if>
+            <if test="specificHeat != null">specific_heat,</if>
+            <if test="thermalConductivity != null">thermal_conductivity,</if>
+            <if test="dampingRatio != null">damping_ratio,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="name != null">#{name},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="location != null">#{location},</if>
+            <if test="materialDb != null">#{materialDb},</if>
+            <if test="elasticModulus != null">#{elasticModulus},</if>
+            <if test="poissonRatio != null">#{poissonRatio},</if>
+            <if test="density != null">#{density},</if>
+            <if test="specificHeat != null">#{specificHeat},</if>
+            <if test="thermalConductivity != null">#{thermalConductivity},</if>
+            <if test="dampingRatio != null">#{dampingRatio},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMaterial" parameterType="Material">
+        update tb_material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="materialDb != null">material_db = #{materialDb},</if>
+            <if test="elasticModulus != null">elastic_modulus = #{elasticModulus},</if>
+            <if test="poissonRatio != null">poisson_ratio = #{poissonRatio},</if>
+            <if test="density != null">density = #{density},</if>
+            <if test="specificHeat != null">specific_heat = #{specificHeat},</if>
+            <if test="thermalConductivity != null">thermal_conductivity = #{thermalConductivity},</if>
+            <if test="dampingRatio != null">damping_ratio = #{dampingRatio},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMaterialById" parameterType="Long">
+        delete from tb_material where id = #{id}
+    </delete>
+
+    <delete id="deleteMaterialByIds" parameterType="String">
+        delete from tb_material where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

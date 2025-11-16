@@ -1,6 +1,6 @@
 ######################################################################
 # Build Tools
-
+.cursor
 .gradle
 /build/
 !gradle/wrapper/gradle-wrapper.jar
