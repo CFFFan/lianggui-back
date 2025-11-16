@@ -35,7 +35,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="materialType != null  and materialType != ''"> and material_type = #{materialType}</if>
             <if test="location != null  and location != ''"> and location = #{location}</if>
             <if test="materialDb != null  and materialDb != ''"> and material_db = #{materialDb}</if>
-            <if test="projectId != null"> and project_id = #{projectId}</if> <!-- 添加了对 project_id 的条件 -->
+            project_id = #{projectId} <!-- 添加了对 project_id 的条件 -->
         </where>
     </select>
     

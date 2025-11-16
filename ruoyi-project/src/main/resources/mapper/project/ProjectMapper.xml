@@ -46,9 +46,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                 and construction_unit = #{constructionUnit}
             </if>
             <!--  新增：按当前用户过滤 -->
-            <if test="userId != null">
-                and user_id = #{userId}
-            </if>
+            user_id = #{userId}
+
         </where>
     </select>
     
